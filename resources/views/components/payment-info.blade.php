@@ -27,6 +27,7 @@
                 <td style="padding: 4px; background-color: #f4f4f4;">CCOPFRPPXXX</td>
             </tr>
         </table>
+        <p style="margin: 12px 0 0 20px; font-style: italic; color: darkred; font-size: 13px;">Merci de nous confirmer par retour de mail lorsque votre virement aura été effectué, afin que nous puissions procéder à la création de votre nouvelle adhésion.</p>
     </div>
 
     <div style="margin-left: 20px; margin-bottom: 0;">
