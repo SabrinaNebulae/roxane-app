@@ -53,6 +53,7 @@ use Illuminate\Notifications\Notifiable;
  * @property-read int|null $renewal_reminders_count
  * @property-read \App\Models\MemberType|null $type
  * @property-read \App\Models\User|null $user
+ *
  * @method static \Database\Factories\MemberFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Member newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Member newQuery()
@@ -85,6 +86,7 @@ use Illuminate\Notifications\Notifiable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Member whereZipcode($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Member withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Member withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Member extends Model
@@ -128,6 +130,15 @@ class Member extends Model
             ->map(fn (string $email) => trim($email))
             ->filter(fn (string $email) => str_ends_with($email, '@retzien.fr'))
             ->first();
+    }
+
+    public function routeNotificationForMail(): array
+    {
+        return collect(explode(';', $this->email))
+            ->map(fn (string $email) => trim($email))
+            ->filter(fn (string $email) => filter_var($email, FILTER_VALIDATE_EMAIL))
+            ->values()
+            ->all();
     }
 
     public function getFullNameAttribute(): string
